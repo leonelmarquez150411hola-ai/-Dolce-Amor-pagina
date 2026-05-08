@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 📝 [EDITAR TEXTO]: Aquí cambias el nombre que aparece en la pestaña de tu navegador -->
+    <title>Dolce Amor | Reposteria Dolce Amor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 🅰️ [EDITAR TIPO DE LETRA]: Aquí importas tu letra desde Google Fonts. */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Pacifico&display=swap');
+        
+        :root {
+            /* 🎨 [EDITAR COLORES GLOBALES]: Puedes cambiar los códigos Hexadecimales (#) */
+            --primary-brown: #3d2b1f; 
+            --soft-pink: #fff0f0;
+            --accent-pink: #f4a7a7;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            /* 🅰️ [EDITAR TIPO DE LETRA]: Nombre de la letra principal */
+            font-family: 'Playfair Display', serif;
+            /* 🎨 [EDITAR COLOR DE FONDO]: El fondo rosadito de la página */
+            background-color: #fcd1cb;
+            color: var(--primary-brown);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .title-italic {
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .cursive-accent {
+            font-family: 'Pacifico', cursive;
+            font-style: normal;
+        }
+
+        .bento-item {
+            /* 🎨 [EDITAR COLOR DE LAS CAJAS]: Fondo de las tarjetas de postres */
+            background: #723931;
+            color: white;
+            border-radius: 24px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .bento-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(114, 57, 49, 0.3);
+            border-color: var(--accent-pink);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .glass-modal {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #3d2b1f 0%, #8b5e3c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-fancy {
+            /* 🎨 [EDITAR COLOR DEL BOTÓN]: Fondo del botón "Añadir" */
+            background: #cf6178;
+            color: white;
+            border-radius: 14px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            font-style: normal; 
+            font-weight: 700;
+        }
+
+        .btn-fancy:hover {
+            background: #b55065;
+            box-shadow: 0 8px 15px rgba(207, 97, 120, 0.3);
+        }
+
+        .product-circle {
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .bento-item:hover .product-circle {
+            transform: scale(1.08) rotate(4deg);
+        }
+
+        #reviews-container {
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        #reviews-container::-webkit-scrollbar { display: none; }
+        p, span, label, input, textarea, select { font-style: normal; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navbar -->
+    <header class="glass-nav fixed top-0 w-full z-50 border-b border-white/20">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <!-- 📏 [EDITAR TAMAÑO DEL LOGO]: Ajustado para cubrir ambos párrafos y sin el cuadrado de fondo -->
+                <div class="w-20 h-14 flex items-center justify-center overflow-hidden relative">
+                    <!-- 🖼️ [EDITAR LOGO]: Si pones una URL en la variable 'urlLogo' abajo, se mostrará aquí -->
+                    <img id="header-logo-img" src="" alt="Logo" class="w-full h-full object-contain hidden">
+                    <!-- Icono de corazón (se oculta si pones una imagen propia) -->
+                    <div id="logo-placeholder" class="text-pink-400 flex items-center justify-center">
+                        <i class="fas fa-heart text-2xl"></i>
+                    </div>
+                </div>
+                <div>
+                    <!-- 📝 [EDITAR NOMBRE MARCA]: Se actualiza desde JS -->
+                    <h1 class="text-xl font-black tracking-tight gradient-text brand-name italic">Dolce Amor</h1>
+                    <p class="text-[10px] uppercase tracking-widest font-bold opacity-60">Reposteria Dolce Amor</p>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex gap-8 text-sm font-bold opacity-70">
+                <a href="#panes" class="hover:text-pink-500 transition-colors">PANES</a>
+                <a href="#cupcakes" class="hover:text-pink-500 transition-colors">CUPCAKES</a>
+                <a href="#pasteles" class="hover:text-pink-500 transition-colors">PASTELES</a>
+                <a href="#resenas" class="hover:text-pink-500 transition-colors">RESEÑAS</a>
+                <a href="#contacto" class="hover:text-pink-500 transition-colors">CONTACTO</a>
+            </nav>
+
+            <button onclick="toggleCart()" class="relative bg-white shadow-sm border border-gray-100 p-3 rounded-2xl hover:shadow-md transition-all">
+                <i class="fas fa-shopping-basket text-lg"></i>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 px-6 text-center">
+        <div class="container mx-auto">
+            <span class="inline-block px-4 py-1.5 bg-pink-100 text-pink-600 rounded-full text-xs font-black mb-6 tracking-widest uppercase">Artesanal & Único</span>
+            <!-- 📝 [EDITAR TEXTO PRINCIPAL]: -->
+            <h2 class="text-5xl md:text-7xl font-bold mb-6 leading-tight italic">El Toque de Amor<br><span class="cursive-accent text-pink-400">Que Endulzan La Vida</span></h2>
+            <!-- 📝 [EDITAR DESCRIPCIÓN PÁGINA]: -->
+            <p class="text-gray-500 max-w-xl mx-auto text-lg">Diseñamos experiencias dulces, para el amor que merencen.</p>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-6 py-12">
+        <div id="panes" class="mb-24">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-3xl font-bold italic">Panes Rellenos</h3>
+                <!-- Etiqueta de precio movida a la derecha y más grande -->
+                <span class="bg-[#cf6178] text-white px-6 py-2 rounded-full text-xl font-black shadow-lg">$65 pesos</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-panes"></div>
+        </div>
+
+        <div id="cupcakes" class="mb-24">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-3xl font-bold italic">Cupcakes Rellenos</h3>
+                <!-- Etiqueta de precio movida a la derecha y más grande -->
+                <span class="bg-[#cf6178] text-white px-6 py-2 rounded-full text-xl font-black shadow-lg">$65 pesos</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-cupcakes"></div>
+        </div>
+
+        <div id="pasteles" class="mb-24">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-3xl font-bold italic">Pasteles de la Tentación</h3>
+                <!-- Etiqueta de precio movida a la derecha y más grande para pasteles -->
+                <span class="bg-[#cf6178] text-white px-6 py-2 rounded-full text-xl font-black shadow-lg">Desde $350</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="grid-pasteles"></div>
+        </div>
+
+        <div id="resenas" class="mb-24 relative">
+            <div class="text-center mb-12">
+                <span class="inline-block px-4 py-1.5 bg-white text-pink-500 rounded-full text-xs font-black mb-4 tracking-widest shadow-sm uppercase">Comunidad</span>
+                <h3 class="text-3xl font-bold mb-2 italic">Muro de Toques de Amor</h3>
+                <p class="text-[#723931]/80 font-bold italic">Nuestros clientes comparten su experiencia</p>
+            </div>
+            <div class="relative group">
+                <div id="reviews-container" class="flex gap-6 overflow-x-auto pb-8 snap-x"></div>
+                <button onclick="scrollReviews(-1)" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[#723931] hover:scale-110 transition-all z-10">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button onclick="scrollReviews(1)" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[#723931] hover:scale-110 transition-all z-10">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <!-- Formulario Reseñas -->
+            <div class="max-w-2xl mx-auto mt-16 bg-[#723931] rounded-[40px] p-8 md:p-12 text-white shadow-2xl border border-white/10">
+                <h4 class="text-2xl font-bold mb-6 text-center italic">¡Cuéntanos tu experiencia! 🧁</h4>
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest mb-2 opacity-70">Tu Nombre</label>
+                            <input type="text" id="rev-nombre" class="w-full bg-[#fcd1cb] border-none text-[#723931] rounded-2xl px-5 py-3 focus:ring-4 focus:ring-[#cf6178]/30 font-bold" placeholder="Ej. Sofía">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest mb-2 opacity-70">Calificación</label>
+                            <select id="rev-stars" class="w-full bg-[#fcd1cb] border-none text-[#723931] rounded-2xl px-5 py-3 focus:ring-4 focus:ring-[#cf6178]/30 font-bold">
+                                <option value="5">⭐⭐⭐⭐⭐ (Excelente)</option>
+                                <option value="4">⭐⭐⭐⭐ (Muy bueno)</option>
+                                <option value="3">⭐⭐⭐ (Bueno)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest mb-2 opacity-70">Tu comentario</label>
+                        <textarea id="rev-mensaje" rows="3" class="w-full bg-[#fcd1cb] border-none text-[#723931] rounded-2xl px-5 py-3 focus:ring-4 focus:ring-[#cf6178]/30" placeholder="¿Qué tal estuvo tu postre?"></textarea>
+                    </div>
+                    <button onclick="publicarResena()" class="w-full btn-fancy py-4 text-xs font-bold uppercase tracking-widest mt-2">Publicar en el Muro</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📱 [NUEVA SECCIÓN]: Apartado de Contacto para Redes Sociales -->
+        <div id="contacto" class="mb-24 scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="inline-block px-4 py-1.5 bg-white text-pink-500 rounded-full text-xs font-black mb-4 tracking-widest shadow-sm uppercase">Contacto</span>
+                <h3 class="text-3xl font-bold mb-2 italic">¡Síguenos y haz tu pedido!</h3>
+                <p class="text-[#723931]/80 font-bold italic">Estamos a un clic de distancia</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <!-- Tarjeta Instagram -->
+                <a href="https://www.instagram.com/" target="_blank" class="bento-item p-8 flex flex-col items-center text-center hover:bg-[#cf6178] transition-all">
+                    <i class="fab fa-instagram text-4xl mb-4"></i>
+                    <h4 class="text-xl font-bold italic mb-2">Instagram</h4>
+                    <p class="text-sm opacity-80 font-normal">Mira nuestras creaciones del día</p>
+                </a>
+                
+                <!-- Tarjeta WhatsApp -->
+                <a href="https://wa.me/525564828937" target="_blank" class="bento-item p-8 flex flex-col items-center text-center hover:bg-green-600 transition-all">
+                    <i class="fab fa-whatsapp text-4xl mb-4"></i>
+                    <h4 class="text-xl font-bold italic mb-2">WhatsApp</h4>
+                    <p class="text-sm opacity-80 font-normal">Cotizaciones rápidas y pedidos</p>
+                </a>
+                
+                <!-- Tarjeta Facebook -->
+                <a href="https://www.facebook.com/" target="_blank" class="bento-item p-8 flex flex-col items-center text-center hover:bg-[#3b5998] transition-all">
+                    <i class="fab fa-facebook text-4xl mb-4"></i>
+                    <h4 class="text-xl font-bold italic mb-2">Facebook</h4>
+                    <p class="text-sm opacity-80 font-normal">Únete a nuestra dulce comunidad</p>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 py-16 text-center">
+        <h2 class="text-3xl font-bold mb-6 brand-name italic">Dolce Amor</h2>
+        <div class="flex justify-center gap-6 mb-8">
+            <!-- 🔗 [EDITAR LINKS]: Aquí puedes pegar tus enlaces reales -->
+            <a href="https://www.instagram.com/" target="_blank" class="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center hover:bg-pink-50 transition-all"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/525564828937" target="_blank" class="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center hover:bg-green-50 transition-all"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.facebook.com/" target="_blank" class="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center hover:bg-blue-50 transition-all"><i class="fab fa-facebook-f"></i></a>
+        </div>
+        <p class="text-[10px] font-bold opacity-30 tracking-widest uppercase">Hecho con amor &copy; 2024</p>
+    </footer>
+
+    <!-- Carrito Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center px-4">
+        <div class="absolute inset-0 bg-black/30 backdrop-blur-sm" onclick="toggleCart()"></div>
+        <div class="glass-modal w-full max-w-md relative rounded-[32px] shadow-2xl overflow-hidden">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold italic">Carrito</h3>
+                    <button onclick="toggleCart()" class="text-2xl">&times;</button>
+                </div>
+                <div id="cart-items" class="space-y-4 max-h-[40vh] overflow-y-auto text-sm"></div>
+            </div>
+            <div class="p-8 bg-white/50 border-t">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="font-bold opacity-40 uppercase text-xs">Total</span>
+                    <span id="cart-total" class="text-2xl font-bold">$0.00</span>
+                </div>
+                <button onclick="checkout()" class="w-full btn-fancy py-4 font-bold uppercase text-xs">Pedir por WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 glass-nav border px-8 py-4 rounded-2xl shadow-xl opacity-0 translate-y-10 transition-all duration-500 z-[200] font-bold pointer-events-none"></div>
+
+    <script>
+        // ==============================================================================
+        // 🛠️ ZONA DE CONFIGURACIÓN MAESTRA (AQUÍ EDITAS DATOS, PRECIOS E IMÁGENES) 🛠️
+        // ==============================================================================
+
+        // 📝 [EDITAR NOMBRE DE LA MARCA]: 
+        const nombreMarca = "Dolce Amor";
+
+        // 📱 [EDITAR NÚMERO WHATSAPP]: Sin espacios ni símbolos (Ej: 521234567890)
+        const numeroWhatsApp = "525564828937";
+
+        // 🖼️ [EDITAR LOGO]: Pega aquí el link de tu imagen entre las comillas. 
+        // Si lo dejas vacío "", aparecerá el icono del corazón.
+        const urlLogo = "https://i.postimg.cc/d19s7hMy/proyecto-final-con-nombre-logo-para-pagina-web.png";
+
+        // 🚫 [EDITAR PALABRAS PROHIBIDAS]: 
+        const palabrasProhibidas = ["feo", "malo", "asco", "tonto"];
+
+        // 🍰 [EDITAR SABORES PANES Y CUPCAKES]: 
+        const sabores = [
+            { id: 'zarzamora', nombre: 'Zarzamora', color: 'bg-purple-50', desc: 'Salsa de Zarzamora recien hecha.', imagen: 'https://i.postimg.cc/WhRRt8t4/zarzamora.png' },
+            { id: 'kinder', nombre: 'Kinder', color: 'bg-amber-50', desc: 'Del Chocolate a tu Pan.', imagen: 'https://i.postimg.cc/JtHV1v71/kinder.png' },
+            { id: 'fresa', nombre: 'Fresa', color: 'bg-red-50', desc: 'Dulces Fresas Frescas.', imagen: 'https://i.postimg.cc/JtHV1v74/fresa.png' },
+            { id: 'nutella', nombre: 'Nutella', color: 'bg-orange-50', desc: 'Del frasco al Pan.', imagen: 'https://i.postimg.cc/0rKR8F5k/chocolate.png' },
+            { id: 'turin', nombre: 'Turin', color: 'bg-yellow-50', desc: 'Chocolate qe te hace saltar como conejo.', imagen: 'https://i.postimg.cc/nM9bHgVQ/turin.png' },
+            { id: 'ferrero', nombre: 'Ferrero', color: 'bg-amber-100', desc: 'Crocante y rico como siempre.', imagen: 'https://i.postimg.cc/qg6VkSBB/ferrrero.png' }
+        ];
+
+        // 🎂 [EDITAR PASTELES]: 
+        const pasteles = [
+            { id: 'pas-fresa', nombre: 'Tentación de Fresa', desc: 'Pan esponjoso con mermelada de fresas con mas fresas.', ingredientes: 'Harina, Muss de fresas, Queso Philadelphia, Fresas troceadas.', imagen: 'https://i.postimg.cc/8sfQ19k7/pastel-de-fresa-y-nuez.png' },
+            { id: 'pas-choc', nombre: 'Eclipse de Chocolate', desc: 'Para amantes del Chocolate intenso.', ingredientes: 'Harina, Ganache de Chocolate Amargo , Nuez Picada.', imagen: 'https://i.postimg.cc/zBK2zhgJ/pastel-combinado-CIRCULO.png' },
+            { id: 'pas-zarza', nombre: 'Zarzamora Imperial', desc: 'Amante de lo Dulce, la salsa te impresionara..', ingredientes: 'Harina, Queso Philadelphia, Salsa de Zarzamoras Frescas , frutos rojos.', imagen: 'https://i.postimg.cc/PqLF79rn/imagen-2026-05-06-171750053.png' }
+        ];
+
+        // ==============================================================================
+        // (No editar debajo de esta línea si no deseas cambiar el funcionamiento)
+        // ==============================================================================
+
+        let listaResenas = [
+            { nombre: "Ana Paola", estrellas: 5, comentario: "¡Los panes de Kinder son mi adicción!", inicial: "A" },
+            { nombre: "Carlos M.", estrellas: 5, comentario: "Excelente atención.", inicial: "C" },
+            { nombre: "Valeria", estrellas: 4, comentario: "Muy rico todo.", inicial: "V" }
+        ];
+
+        let cart = {};
+        let productQtys = {};
+
+        function renderProducts() {
+            // Actualizar nombre y LOGO
+            document.querySelectorAll('.brand-name').forEach(el => el.innerText = nombreMarca);
+            const logoImg = document.getElementById('header-logo-img');
+            const placeholder = document.getElementById('logo-placeholder');
+            
+            if(urlLogo && urlLogo.trim() !== "") {
+                logoImg.src = urlLogo;
+                logoImg.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            }
+
+            const gridPanes = document.getElementById('grid-panes');
+            const gridCupcakes = document.getElementById('grid-cupcakes');
+            const gridPasteles = document.getElementById('grid-pasteles');
+
+            // Limpiar para evitar duplicados
+            gridPanes.innerHTML = '';
+            gridCupcakes.innerHTML = '';
+            gridPasteles.innerHTML = '';
+
+            // Precios
+            sabores.forEach(s => {
+                gridPanes.innerHTML += createProductCard(`pan-${s.id}`, `Pan ${s.nombre}`, 65, s.color, s.desc, null, s.imagen, false);
+                gridCupcakes.innerHTML += createProductCard(`cup-${s.id}`, `Cupcake ${s.nombre}`, 65, s.color, s.desc, null, s.imagen, false);
+            });
+            pasteles.forEach(p => {
+                gridPasteles.innerHTML += createProductCard(p.id, p.nombre, 350, 'bg-amber-50', p.desc, p.ingredientes, p.imagen, true);
+            });
+            renderResenas();
+        }
+
+        function createProductCard(id, name, price, bgColor, desc, ingredientes, imageUrl, isCake) {
+            let ingHTML = isCake ? `<div class="mt-2 mb-6 text-left bg-white/10 p-3 rounded-xl"><p class="text-[9px] font-bold text-white/50 uppercase mb-1">Ingredientes:</p><p class="text-[11px] font-normal italic">${ingredientes}</p></div>` : '';
+            return `
+                <div class="bento-item group p-6 flex flex-col relative z-0">
+                    <div class="relative mb-6 flex justify-center items-center py-4">
+                        <div class="absolute inset-0 bg-white/10 rounded-[2rem] scale-90 opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100 -z-10"></div>
+                        <img src="${imageUrl}" class="product-circle w-40 h-40 rounded-full object-cover shadow-2xl">
+                    </div>
+                    <h4 class="text-xl font-bold mb-1 italic">${name}</h4>
+                    <p class="text-[11px] opacity-70 mb-4 font-normal">${desc}</p>
+                    ${ingHTML}
+                    <div class="mt-auto">
+                        <div class="flex items-center justify-between bg-[#fcd1cb] rounded-xl px-4 py-2 text-[#723931] mb-3">
+                            <button onclick="changeQty('${id}', -1)" class="font-bold">-</button>
+                            <span id="qty-${id}" class="font-bold">0</span>
+                            <button onclick="changeQty('${id}', 1)" class="font-bold">+</button>
+                        </div>
+                        <button onclick="addToCart('${id}', '${name}', ${price})" class="w-full btn-fancy py-3 text-[10px] font-bold uppercase tracking-wider">Añadir $${price}</button>
+                    </div>
+                </div>`;
+        }
+
+        function renderResenas() {
+            const container = document.getElementById('reviews-container');
+            container.innerHTML = '';
+            listaResenas.forEach(r => {
+                container.innerHTML += `
+                    <div class="min-w-[300px] snap-start bg-[#723931] text-white p-8 rounded-[32px] shadow-lg flex flex-col border border-white/5">
+                        <div class="text-xs mb-4">${'⭐'.repeat(r.estrellas)}</div>
+                        <p class="text-sm italic opacity-90 mb-6 leading-relaxed">"${r.comentario}"</p>
+                        <div class="flex items-center gap-3 mt-auto">
+                            <div class="w-10 h-10 rounded-full bg-[#fcd1cb] text-[#723931] flex items-center justify-center font-bold">${r.inicial}</div>
+                            <span class="font-bold text-sm text-pink-200 italic">${r.nombre}</span>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function publicarResena() {
+            const nombre = document.getElementById('rev-nombre').value.trim();
+            const stars = parseInt(document.getElementById('rev-stars').value);
+            const mensaje = document.getElementById('rev-mensaje').value.trim();
+            if(!nombre || !mensaje) { showToast("Completa los campos", "#f4a7a7"); return; }
+            if(palabrasProhibidas.some(p => mensaje.toLowerCase().includes(p))) { showToast("Lenguaje no permitido ✨", "#f4a7a7"); return; }
+            listaResenas.unshift({ nombre, estrellas: stars, comentario: mensaje, inicial: nombre.charAt(0).toUpperCase() });
+            document.getElementById('rev-nombre').value = ''; document.getElementById('rev-mensaje').value = '';
+            renderResenas(); showToast("¡Publicado! ❤️", "#a7f4bc");
+        }
+
+        function scrollReviews(direction) { document.getElementById('reviews-container').scrollLeft += direction * 320; }
+        function changeQty(id, delta) { productQtys[id] = Math.max(0, (productQtys[id] || 0) + delta); document.getElementById(`qty-${id}`).innerText = productQtys[id]; }
+        function addToCart(id, name, price) {
+            const qty = productQtys[id] || 0;
+            if (qty <= 0) return;
+            if (cart[id]) cart[id].qty += qty; else cart[id] = { name, price, qty };
+            productQtys[id] = 0; document.getElementById(`qty-${id}`).innerText = 0;
+            updateCartUI(); showToast(`¡${name} añadido! ✨`, "#a7f4bc");
+        }
+        function updateCartUI() {
+            const itemsDiv = document.getElementById('cart-items');
+            let total = 0, count = 0, html = '';
+            Object.keys(cart).forEach(id => {
+                const item = cart[id]; total += item.price * item.qty; count += item.qty;
+                html += `<div class="flex justify-between items-center bg-gray-50 p-4 rounded-2xl"><span class="font-bold italic">${item.qty}x ${item.name}</span><button onclick="removeFromCart('${id}')" class="text-red-400"><i class="fas fa-trash"></i></button></div>`;
+            });
+            itemsDiv.innerHTML = html || '<p class="text-center opacity-30 italic py-4">Carrito vacío</p>';
+            document.getElementById('cart-count').innerText = count;
+            document.getElementById('cart-total').innerText = `$${total}.00`;
+        }
+        function removeFromCart(id) { delete cart[id]; updateCartUI(); }
+        function toggleCart() { document.getElementById('cart-modal').classList.toggle('hidden'); }
+        function showToast(msg, color) {
+            const t = document.getElementById('toast'); t.innerText = msg; t.style.backgroundColor = color;
+            t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
+            setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(40px)'; }, 3000);
+        }
+        function checkout() {
+            if (Object.keys(cart).length === 0) return;
+            let msg = `¡Hola ${nombreMarca}! ✨ Mi pedido:\n\n`;
+            Object.values(cart).forEach(i => msg += `🧁 *${i.qty}x* ${i.name}\n`);
+            msg += `\n*TOTAL: ${document.getElementById('cart-total').innerText}*`;
+            window.open(`https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+        window.onload = renderProducts;
+    </script>
+</body>
+</html>
